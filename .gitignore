@@ -1,6 +1,6 @@
 /target
 /dist
-/t1-tdp-converter
+/tdp-1998-converter
 *.exe
 *.kpf
 *.kpf.tmp

@@ -105,7 +105,7 @@ impl ConverterApp {
         let cfg = BuildConfig {
             tdp_dir: PathBuf::from(self.tdp_path.trim()),
             remaster_dir: rem.clone(),
-            output_kpf: rem.join("fms").join("thief_tdp.kpf"),
+            output_kpf: rem.join("fms").join("tdp_1998.kpf"),
             ffmpeg_path: self.ffmpeg_found.clone(),
             options: self.options.clone(),
         };
@@ -295,8 +295,8 @@ impl eframe::App for ConverterApp {
         let busy = self.shared.lock().unwrap().busy;
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("Thief: The Dark Project (1998) for Thief Remastered");
-            ui.weak("Packages the original 13-mission 1998 campaign into your Remastered fms/ folder.");
+            ui.heading("The Dark Project 1998");
+            ui.weak("Packages the original 13-mission 1998 campaign (tdp_1998.kpf) into your Remastered fms/ folder.");
             ui.add_space(10.0);
 
             let mut need_refresh = false;
@@ -341,7 +341,7 @@ impl eframe::App for ConverterApp {
                 let button_label = if busy {
                     "Converting..."
                 } else {
-                    "Install Original TDP"
+                    "Install The Dark Project 1998"
                 };
                 if ui
                     .add_enabled(can_install, egui::Button::new(button_label))
@@ -393,7 +393,7 @@ pub fn run_gui() -> Result<(), String> {
         ..Default::default()
     };
     eframe::run_native(
-        "Thief: The Dark Project (1998) Remastered Converter",
+        "The Dark Project 1998 — Remastered Converter",
         opts,
         Box::new(|_cc| Ok(Box::new(ConverterApp::new()))),
     )

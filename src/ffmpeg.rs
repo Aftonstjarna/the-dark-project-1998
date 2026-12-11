@@ -28,7 +28,7 @@ pub fn ffmpeg_binary_name() -> &'static str {
 
 pub fn cached_ffmpeg_path() -> PathBuf {
     let base = crate::detect::data_local_dir().unwrap_or_else(|| PathBuf::from("."));
-    base.join("t1-tdp-converter").join(ffmpeg_binary_name())
+    base.join("tdp-1998-converter").join(ffmpeg_binary_name())
 }
 
 pub fn find_ffmpeg(override_path: Option<&Path>) -> Option<PathBuf> {

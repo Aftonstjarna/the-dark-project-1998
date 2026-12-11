@@ -2790,7 +2790,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "t1-tdp-converter"
+name = "tar"
+version = "0.4.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840"
+dependencies = [
+ "filetime",
+ "libc",
+ "xattr",
+]
+
+[[package]]
+name = "tdp-1998-converter"
 version = "1.0.0-beta.1"
 dependencies = [
  "clap",
@@ -2804,17 +2815,6 @@ dependencies = [
  "walkdir",
  "winreg",
  "zip",
-]
-
-[[package]]
-name = "tar"
-version = "0.4.46"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840"
-dependencies = [
- "filetime",
- "libc",
- "xattr",
 ]
 
 [[package]]

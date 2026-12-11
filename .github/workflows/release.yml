@@ -15,10 +15,10 @@ jobs:
         include:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            asset: t1-tdp-converter-linux-x86_64
+            asset: tdp-1998-converter-linux-x86_64
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            asset: t1-tdp-converter-windows-x86_64.exe
+            asset: tdp-1998-converter-windows-x86_64.exe
 
     runs-on: ${{ matrix.os }}
     steps:
@@ -33,10 +33,10 @@ jobs:
       - name: Prepare artifact
         shell: bash
         run: |
-          if [ -f "target/${{ matrix.target }}/release/t1-tdp-converter.exe" ]; then
-            cp "target/${{ matrix.target }}/release/t1-tdp-converter.exe" "${{ matrix.asset }}"
+          if [ -f "target/${{ matrix.target }}/release/tdp-1998-converter.exe" ]; then
+            cp "target/${{ matrix.target }}/release/tdp-1998-converter.exe" "${{ matrix.asset }}"
           else
-            cp "target/${{ matrix.target }}/release/t1-tdp-converter" "${{ matrix.asset }}"
+            cp "target/${{ matrix.target }}/release/tdp-1998-converter" "${{ matrix.asset }}"
           fi
       - uses: actions/upload-artifact@v4
         with:

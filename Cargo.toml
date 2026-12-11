@@ -1,8 +1,8 @@
 [package]
-name = "t1-tdp-converter"
+name = "tdp-1998-converter"
 version = "1.0.0-beta.1"
 edition = "2021"
-description = "Cross-platform Thief: The Dark Project (1998) -> Thief: The Dark Project Remastered KPF converter & patcher"
+description = "Cross-platform The Dark Project 1998 -> Thief: The Dark Project Remastered KPF converter & patcher"
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }

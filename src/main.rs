@@ -16,9 +16,9 @@ use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "t1-tdp-converter",
+    name = "tdp-1998-converter",
     version,
-    about = "Convert original 1998 Thief: The Dark Project into a Thief: The Dark Project Remastered campaign"
+    about = "Convert original 1998 Thief: The Dark Project into The Dark Project 1998 (tdp_1998.kpf) for Thief Remastered"
 )]
 struct Cli {
     /// Run headless CLI mode instead of opening the GUI
@@ -33,7 +33,7 @@ struct Cli {
     #[arg(long)]
     remaster: Option<PathBuf>,
 
-    /// Explicit output .kpf path (defaults to <remaster>/fms/thief_tdp.kpf)
+    /// Explicit output .kpf path (defaults to <remaster>/fms/tdp_1998.kpf)
     #[arg(long)]
     output: Option<PathBuf>,
 
@@ -148,7 +148,7 @@ fn run_cli(args: Cli) -> Result<(), String> {
 
     let output_kpf = args
         .output
-        .unwrap_or_else(|| rem_dir.join("fms").join("thief_tdp.kpf"));
+        .unwrap_or_else(|| rem_dir.join("fms").join("tdp_1998.kpf"));
 
     let cfg = BuildConfig {
         tdp_dir,

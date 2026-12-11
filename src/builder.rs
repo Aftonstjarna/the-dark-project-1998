@@ -851,7 +851,7 @@ pub fn build_tdp_kpf<F: FnMut(f32, &str) + Send>(
         .output_kpf
         .parent()
         .unwrap_or_else(|| Path::new("."))
-        .join(".t1_tdp_converter_work");
+        .join(".tdp_1998_converter_work");
     let _ = fs::remove_dir_all(&work_tmp_dir);
 
     stage_movies(cfg, &work_tmp_dir, &mut filtered, &mut on_progress)?;
@@ -1064,7 +1064,7 @@ mod tests {
         }
         fs::write(rem.join("Thief1Remastered.exe"), b"MZ").unwrap();
 
-        let out_kpf = rem.join("fms/thief_tdp.kpf");
+        let out_kpf = rem.join("fms/tdp_1998.kpf");
         let cfg = BuildConfig {
             tdp_dir: tdp,
             remaster_dir: rem,

@@ -1,6 +1,6 @@
-# Thief: The Dark Project (1998) — Remastered Converter (Windows & Linux)
+# The Dark Project 1998 (tdp_1998.kpf)
 
-A standalone, pure-Rust GUI + CLI converter that packages your original 13-mission 1998 *Thief: The Dark Project* installation (stock or GOG/TFix-patched) into a self-contained `fms/thief_tdp.kpf` campaign archive for **Thief: The Dark Project Remastered**.
+A standalone, pure-Rust GUI + CLI converter that packages your original 13-mission 1998 *Thief: The Dark Project* installation (stock or GOG/TFix-patched) into a self-contained `fms/tdp_1998.kpf` campaign archive for **Thief: The Dark Project Remastered**.
 
 No retail game assets are bundled in this repository. Thief Gold installs (`miss15`–`miss17`) are rejected automatically because *Thief: The Dark Project Remastered* already ships Thief Gold natively.
 
@@ -21,7 +21,7 @@ No retail game assets are bundled in this repository. Thief Gold installs (`miss
 - **Smart Cutscene Conversion & Asset Unshadowing**:
   - By default, converts only the 5 original 1998 videos that differ from Thief Gold / Remastered (`b09.avi`, `b10.avi`, `credits.avi`, `death.avi`, `success.avi`) to VP9/Opus `.webm` via `ffmpeg` (with an optional static `ffmpeg` downloader), leaving Remastered's HD upscaled videos and subtitles active for the remaining 15 unchanged videos. Pass `--all-movies` (or enable it in Advanced options) to convert all 20 `.avi` files instead.
   - Converts any `.dds` textures to lossless RGBA8 `.png`.
-  - Unshadows Remastered fonts, menus, UI strings, and book layouts (Tier 1), Remastered HD shared models (Tier 2), and strips authoring junk and exact `thief.kpf` / `mods/thiefee.kpf` duplicates (Tier 3) to keep `fms/thief_tdp.kpf` compact.
+  - Unshadows Remastered fonts, menus, UI strings, and book layouts (Tier 1), Remastered HD shared models (Tier 2), and strips authoring junk and exact `thief.kpf` / `mods/thiefee.kpf` duplicates (Tier 3) to keep `fms/tdp_1998.kpf` compact.
 
 ---
 
@@ -30,26 +30,26 @@ No retail game assets are bundled in this repository. Thief Gold installs (`miss
 ### GUI Mode
 Run the binary with no arguments:
 ```bash
-./t1-tdp-converter
+./tdp-1998-converter
 ```
-(Or double-click `t1-tdp-converter.exe` on Windows.)
+(Or double-click `tdp-1998-converter.exe` on Windows.)
 
 ### CLI Mode
 ```bash
-# Auto-detect installs, download ffmpeg if missing, and build fms/thief_tdp.kpf:
-./t1-tdp-converter --cli --download-ffmpeg
+# Auto-detect installs, download ffmpeg if missing, and build fms/tdp_1998.kpf:
+./tdp-1998-converter --cli --download-ffmpeg
 
 # Explicit paths:
-./t1-tdp-converter --cli \
+./tdp-1998-converter --cli \
   --tdp "/path/to/Thief The Dark Project" \
   --remaster "/path/to/Thief The Dark Project Remastered" \
   --ffmpeg /usr/bin/ffmpeg
 
 # Convert all 20 original AVI cutscenes instead of only the 5 OG-distinct videos:
-./t1-tdp-converter --cli --all-movies
+./tdp-1998-converter --cli --all-movies
 
-# Verify an existing thief_tdp.kpf:
-./t1-tdp-converter --verify-only "/path/to/fms/thief_tdp.kpf"
+# Verify an existing tdp_1998.kpf:
+./tdp-1998-converter --verify-only "/path/to/fms/tdp_1998.kpf"
 ```
 
 ### Options
@@ -80,7 +80,7 @@ On Windows, cross-compilation from Linux is also supported via `cargo-xwin` or G
 ## Changelog
 
 ### v1.0.0-beta.1 *(implemented, pending human playtesting)*
-- Initial cross-platform Rust GUI + CLI release of **t1-tdp-converter** for Windows and Linux (`--cli`, `--verify-only`, `--all-movies`, `--skip-movies`, `--no-tfix`, `--no-tier1/2/3`, install auto-detection, and static `ffmpeg` download support).
+- Initial cross-platform Rust GUI + CLI release of **tdp-1998-converter** for Windows and Linux (`--cli`, `--verify-only`, `--all-movies`, `--skip-movies`, `--no-tfix`, `--no-tier1/2/3`, install auto-detection, and static `ffmpeg` download support).
 - Original 1998 13-mission (`miss1`–`miss7`, `miss9`–`miss14`) asset pipeline with Thief Gold detection/rejection, GOG/TFix patch importing (`patches/mesh.crf`, `dbmods/*.dml`, `osm/gamesys.dml`, `miss*.mis.dml`), `++Receptron` / `++StimSource` upgrades, `VictoryCheck_Script` / `script-t1` cleanup, `T1_Compat.nut` (`TransformLock`), `.dds` → PNG conversion, VP9/Opus `.webm` conversion for OG-distinct cutscenes, campaign badge generation (`campaignimage.png`), and Remaster Tier 1–3 unshadowing.
 
 ---
