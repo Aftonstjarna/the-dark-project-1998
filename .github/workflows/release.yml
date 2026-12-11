@@ -1,0 +1,49 @@
+name: Build Release Binaries
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            asset: t1-tdp-converter-linux-x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: t1-tdp-converter-windows-x86_64.exe
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Run unit tests
+        run: cargo test --locked
+      - name: Build release binary
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Prepare artifact
+        shell: bash
+        run: |
+          if [ -f "target/${{ matrix.target }}/release/t1-tdp-converter.exe" ]; then
+            cp "target/${{ matrix.target }}/release/t1-tdp-converter.exe" "${{ matrix.asset }}"
+          else
+            cp "target/${{ matrix.target }}/release/t1-tdp-converter" "${{ matrix.asset }}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+      - name: Upload binary to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" "${{ matrix.asset }}" --clobber

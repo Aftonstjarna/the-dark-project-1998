@@ -1,0 +1,6 @@
+/target
+/dist
+/t1-tdp-converter
+*.exe
+*.kpf
+*.kpf.tmp
