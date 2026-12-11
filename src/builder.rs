@@ -1099,6 +1099,14 @@ mod tests {
             .unwrap();
         assert!(missflag.contains("no_loadout,cutscene,end,credits"));
 
+        let mut fm_cfg = String::new();
+        za.by_name("fm.cfg")
+            .unwrap()
+            .read_to_string(&mut fm_cfg)
+            .unwrap();
+        assert!(!fm_cfg.contains("starting_mission"));
+        assert!(fm_cfg.contains("mission_map 1 2 3 4 5 6 7 9 10 11 12 13 14"));
+
         let _ = fs::remove_dir_all(&tmp);
     }
 }
