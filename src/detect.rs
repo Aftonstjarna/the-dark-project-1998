@@ -366,13 +366,45 @@ pub fn detect_remaster_install() -> Option<PathBuf> {
         }
     }
 
+    if let Some(home) = home_dir() {
+        for sub in [
+            "GOG Games/Thief The Dark Project Remastered",
+            "Games/Heroic/Thief The Dark Project Remastered",
+            "Games/heroic/Thief The Dark Project Remastered",
+            "Games/gog/Thief The Dark Project Remastered",
+            "Games/GOG/Thief The Dark Project Remastered",
+            ".wine/drive_c/GOG Games/Thief The Dark Project Remastered",
+            ".wine/drive_c/Program Files (x86)/GOG Galaxy/Games/Thief The Dark Project Remastered",
+        ] {
+            candidates.push(home.join(sub));
+        }
+    }
+
     #[cfg(windows)]
     {
+        use winreg::enums::*;
+        use winreg::RegKey;
+        for key in [
+            "SOFTWARE\\WOW6432Node\\GOG.com\\Games\\1477689565",
+            "SOFTWARE\\GOG.com\\Games\\1477689565",
+        ] {
+            if let Ok(k) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(key) {
+                if let Ok(p) = k.get_value::<String, _>("path") {
+                    candidates.push(PathBuf::from(p));
+                }
+            }
+        }
         candidates.push(PathBuf::from(
             r"C:\Program Files (x86)\Steam\steamapps\common\Thief The Dark Project Remastered",
         ));
         candidates.push(PathBuf::from(
             r"C:\GOG Games\Thief The Dark Project Remastered",
+        ));
+        candidates.push(PathBuf::from(
+            r"D:\GOG Games\Thief The Dark Project Remastered",
+        ));
+        candidates.push(PathBuf::from(
+            r"C:\Program Files (x86)\GOG Galaxy\Games\Thief The Dark Project Remastered",
         ));
     }
 
