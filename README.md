@@ -79,6 +79,9 @@ On Windows, cross-compilation from Linux is also supported via `cargo-xwin` or G
 
 ## Changelog
 
+### v1.0.0-beta.2
+- Added automatic GOG *Thief: The Dark Project Remastered* install detection via Windows GOG registry keys (`1477689565`) and common Windows/Linux install paths.
+
 ### v1.0.0-beta.1 *(implemented, pending human playtesting)*
 - Initial cross-platform Rust GUI + CLI release of **tdp-1998-converter** for Windows and Linux (`--cli`, `--verify-only`, `--all-movies`, `--skip-movies`, `--no-tfix`, `--no-tier1/2/3`, install auto-detection, and static `ffmpeg` download support).
 - Original 1998 13-mission (`miss1`–`miss7`, `miss9`–`miss14`) asset pipeline with Thief Gold detection/rejection, GOG/TFix patch importing (`patches/mesh.crf`, `dbmods/*.dml`, `osm/gamesys.dml`, `miss*.mis.dml`), `++Receptron` / `++StimSource` upgrades, `VictoryCheck_Script` / `script-t1` cleanup, `T1_Compat.nut` (`TransformLock`), `.dds` → PNG conversion, VP9/Opus `.webm` conversion for OG-distinct cutscenes, campaign badge generation (`campaignimage.png`), and Remaster Tier 1–3 unshadowing.
